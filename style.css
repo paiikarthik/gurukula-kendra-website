@@ -750,3 +750,22 @@ span{
 #form-container textarea:invavalidlid{
     border: 1px solid green;
 }
+
+.preview-container{
+    margin-top: 15px;
+    text-align: center;
+}
+
+#imagePreview{
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid #ddd;
+    margin-top: 10px;
+}
+
+#previewText{
+    color: gray;
+    font-size: 14px;
+}

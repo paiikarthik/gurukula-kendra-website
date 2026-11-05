@@ -54,7 +54,7 @@
      <div id="form-container">
         <h2>Enter Details / ಮಾಹಿತಿ  ದಾಖಲಿಸಿ </h2>
         <form id="registForm">
-            <label for="name">Child Name/ ಮಗುವಿನ ಹೆಸರು <span>*</span></label>
+            <label for="name">Student Name/ ವಿದ್ಯಾರ್ಥಿಯ ಹೆಸರು <span>*</span></label>
             <input type="text" name="name" id="name" minlength="2" maxlength="50" required>
 
             <label for="phone">Phone Number/ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ <span>*</span> </label>
@@ -75,6 +75,7 @@
 
             <label for="">Select a Class / ತರಗತಿ <span>*</span> </label>
             <select name="class" id="class"  required>
+                <option value="">Select / ಆಯ್ಕೆ ಮಾಡಿ</option>
                 <option value="ukg">UKG, LKG,, Anganavadi /ಯೆಲ್ಕೆಜಿ, ಯೂಕೆಜಿ, ಅಂಗನವಾಡಿ  </option>
                 <option value="1st">1st Standard / ಒಂದನೇ ತರಗತಿ </option>
                 <option value="2nd">2nd Standard/ ಎರಡನೇ ತರಗತಿ</option>
@@ -96,7 +97,13 @@
             <input type="schoolname" id="schoolname" name="schoolname" required>
             
              <label for="photo">Child Photo/ ಮಗುವಿನ ಭಾವಚಿತ್ರ  <span>*</span></label>
-            <input type="file" name="photo" id="photo" required>
+            <input type="file" name="photo" id="photo" accept="image/*" required>
+
+            <div class="preview-container">
+                <img id="imagePreview" src="" alt="Selected Image" style="display: none;">
+
+                    <p id="previewText">Image</p>
+            </div>
 
             <input type="submit" value="Submit/ ಸಲ್ಲಿಸಿ"> 
         </form>
@@ -196,7 +203,7 @@ form.addEventListener("submit", async function(event) {
     const fatherName = document.getElementById("fname").value.trim();
 
     const motherName = document.getElementById("mname").value.trim();
-
+  
     const age = document.getElementById("age").value;
 
     const address = document.getElementById("address").value.trim();
