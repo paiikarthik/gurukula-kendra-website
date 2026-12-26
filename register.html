@@ -57,14 +57,20 @@
             <label for="phone">Phone Number/ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ <span>*</span> </label>
             <input type="tel" id="phone" name="phone" pattern="[6-9][0-9]{9}" maxlength="10" required>
 
+            <label for="phone2">Alternative Phone Number / ಪರ್ಯಾಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ (Optional)</label>
+            <input type="tel" id="phone2"  name="phone2" pattern="[6-9][0-9]{9}" maxlength="10">
+
             <label for="fname">Father Name / ತಂದೆಯ ಹೆಸರು <span>*</span> </label>
             <input type="text" name="fname" id="fname" required>
 
             <label for="mname">Mother Name/ ತಾಯಿಯ  ಹೆಸರು <span>*</span> </label>
             <input type="text" name="mname" id="mname" required>
 
-             <label for="age">Enter Age/ ವಿದ್ಯಾರ್ಥಿಯ ವಯಸ್ಸು <span>*</span></label>
-            <input type="number" name="age" id="age" min="3" max="30" required>
+            <label for="dob"> Date of Birth / ಜನ್ಮ ದಿನಾಂಕ <span>*</span></label>
+             <input type="date" name="dob" id="dob" required>
+
+            <label for="age">Student Age/ ವಿದ್ಯಾರ್ಥಿಯ ವಯಸ್ಸು <span></span></label>
+            <input type="number" name="age" id="age" min="1" max="60" readonly required>
 
             <label for="address">Enter Address/ ವಿದ್ಯಾರ್ಥಿಯ ವಿಳಾಸ <span>*</span> </label>
             <textarea name="address" id="address" required
@@ -301,9 +307,12 @@ form.addEventListener("submit", async function(e) {
          const data = {
             name: formData.get("name"),
             phone: formData.get("phone"),
+            phone2: formData.get("phone2"),
             fname: formData.get("fname"),
             mname: formData.get("mname"),
+            dob: formData.get("dob"),
             age: formData.get("age"),
+
             address: formData.get("address"),
             class: formData.get("class"),
             schoolname: formData.get("schoolname"),
@@ -406,6 +415,42 @@ function checkDuplicate(data, sheet) {
 
     return false;
 }
+
+const dobInput = document.getElementById("dob");
+const ageInput = document.getElementById("age");
+
+const today = new Date();
+
+dobInput.max =
+    today.getFullYear() + "-" +
+    String(today.getMonth() + 1).padStart(2, "0") + "-" +
+    String(today.getDate()).padStart(2, "0");
+
+dobInput.addEventListener("change", function() {
+
+    const dob = new Date(this.value + "T00:00:00");
+
+    const today = new Date();
+
+    let age = today.getFullYear() - dob.getFullYear();
+
+    const month = today.getMonth() - dob.getMonth();
+
+    if (
+        month < 0 ||
+        (month === 0 && today.getDate() < dob.getDate())
+    ) {
+        age--;
+    }
+
+    ageInput.value = Number.isFinite(age) ? age : "";
+
+    this.setCustomValidity(
+        age >= 1 && age <= 60
+        ? ""
+        : "Student age must be between 1 and 30 years"
+    );
+});
 </script>
 </body>
 </html>
