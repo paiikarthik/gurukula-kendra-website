@@ -135,7 +135,7 @@
             </div>
   
         </div>
-            <div class="cf-turnstile" data-sitekey="0x4AAAAAAHBaW5zAYnbPhefm"  data-theme="light"> </div>
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAHBaW5zAYnbPhefm"  data-theme="light"  data-size="flexible"> </div>
             <input type="submit" value="Submit/ ಸಲ್ಲಿಸಿ"> 
 
             <p id="registrationStatus"></p>
@@ -277,7 +277,7 @@ form.addEventListener("submit", async function(e) {
 
     statusMessage.style.color="brown";
 
-    statusMessage.textContent="Submitting Registration";
+    statusMessage.textContent="Submitting Registration [ನೋಂದಾಯಿಸಲಾಗುತ್ತಿದೆ]";
 
     try{
         const formData= new FormData(form);
@@ -287,15 +287,15 @@ form.addEventListener("submit", async function(e) {
         const captchaToken=formData.get("cf-turnstile-response");
 
         if(!captchaToken){
-            throw new Error("Please Complete CAPTCHA");
+            throw new Error("Please Complete CAPTCHA [ಕ್ಯಾಪ್ಚ ಪೂರ್ಣಗೊಳಿಸಿ]");
         }
 
         if(!photo || photo.size==0){
-            throw new Error("Please Select a Photo");
+            throw new Error("Please Select a Photo [ಭಾವಚಿತ್ರ  ಆಯ್ಕೆ  ಮಾಡಿ]");
         }
 
         if(photo.size>1024 * 1024){
-            throw new Error("Photo must not exceed 1 MB");
+            throw new Error("Photo must not exceed 1 MB [ಚಿತ್ರದ ಗಾತ್ರ  1 ಯೆಂಬಿಗಿಂತ ಕೆಳಗಿರಬೇಕು]");
         }
 
         if (!["image/jpeg", "image/png"].includes(photo.type)) {
@@ -338,7 +338,7 @@ form.addEventListener("submit", async function(e) {
             statusMessage.style.color = "green";
 
             statusMessage.textContent =
-                "Registration successful! Your ID: " +
+                "Registration successful! Your ID: [ನೋಂದಣಿ ಯಶಸ್ವಿಯಾಗಿದೆ: ನೋಂದಣಿ  ಸಂಖ್ಯೆ:] " +
                 result.registrationId;
 
             form.reset();
@@ -352,7 +352,7 @@ form.addEventListener("submit", async function(e) {
         } else {
 
             throw new Error(
-                result.message || "Registration failed"
+                result.message || "Registration failed [ನೋಂದಣಿ  ವಿಫಲ]"
             );
         }
 
@@ -448,7 +448,7 @@ dobInput.addEventListener("change", function() {
     this.setCustomValidity(
         age >= 1 && age <= 60
         ? ""
-        : "Student age must be between 1 and 30 years"
+        : "Student age must be between 1 and 60 years [ವಯಸ್ಸು 1 ರಿಂದ 60 ಇರಬೇಕು]"
     );
 });
 </script>
