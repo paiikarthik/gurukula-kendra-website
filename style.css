@@ -769,3 +769,122 @@ span{
     color: gray;
     font-size: 14px;
 }
+
+.preview-container {
+    text-align: center;
+    margin: 15px 0;
+}
+
+#imagePreview {
+    width: 120px;
+    height: 150px;
+    object-fit: contain;
+    margin: 10px auto;
+    border-radius: 8px;
+}
+
+#viewImage, #closeImage {
+    background: #e67e22;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#imageDialog {
+    margin: auto;
+    padding: 20px;
+    border: none;
+    border-radius: 10px;
+    text-align: center;
+}
+
+#fullImage {
+    display: block;
+    max-width: 80vw;
+    max-height: 70vh;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+#imageDialog::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+#form-container .consent {
+    width: 90%;
+    margin: 20px auto;
+    text-align: left;
+}
+
+#form-container .consent label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#form-container .consent input[type="checkbox"] {
+    width: 8px;
+    height: 18px;
+    margin: 3px 0 0;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+#form-container .cf-turnstile {
+    display: flex;
+    justify-content: center;
+    margin: 20px auto;
+}
+
+
+.container {
+    position: relative;
+    display: inline-block;
+}
+
+.consent {
+    position: relative;
+}
+
+.consent .popup {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    width: 100%;
+    background-color: #333;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-sizing: border-box;
+    margin: 0;
+    z-index: 1000;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.hover-text:hover + .contain .popup {
+    display: block;
+}
+
+.hover-text {
+    cursor: pointer;
+}
+#registrationStatus {
+    margin: 20px auto;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#form-container input[type="submit"]:disabled {
+    background-color: gray;
+    cursor: not-allowed;
+    opacity: 0.7;
+}

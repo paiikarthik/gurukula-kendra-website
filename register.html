@@ -3,8 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gurukula Bala Samskara Kendra | Kinnipadavu, Bajpe</title>
 
     <meta name="description"
@@ -18,7 +16,6 @@
     <meta property="og:type" content="website">
     <meta property="og:url"
           content="https://gurukula-kinnipadavu.netlify.app/">
-    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
@@ -58,7 +55,7 @@
             <input type="text" name="name" id="name" minlength="2" maxlength="50" required>
 
             <label for="phone">Phone Number/ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ <span>*</span> </label>
-            <input type="tel" id="phone" name="phone" pattern="[6-9][0-9]{9}" maxlength="13" required>
+            <input type="tel" id="phone" name="phone" pattern="[6-9][0-9]{9}" maxlength="10" required>
 
             <label for="fname">Father Name / ತಂದೆಯ ಹೆಸರು <span>*</span> </label>
             <input type="text" name="fname" id="fname" required>
@@ -94,18 +91,50 @@
             </select>
 
             <label for="schoolname">School Name/ ಶಾಲೆಯ  ಹೆಸರು <span>*</span></label>
-            <input type="schoolname" id="schoolname" name="schoolname" required>
+            <input type="text" id="schoolname" name="schoolname" required>
             
              <label for="photo">Child Photo/ ಮಗುವಿನ ಭಾವಚಿತ್ರ  <span>*</span></label>
-            <input type="file" name="photo" id="photo" accept="image/*" required>
+            <input type="file" name="photo" id="photo" accept="image/jpeg, image/png" required>
 
             <div class="preview-container">
                 <img id="imagePreview" src="" alt="Selected Image" style="display: none;">
 
-                    <p id="previewText">Image</p>
+                    <button type="button" id="viewImage" style="display: none;">
+                        View Image
+                    </button>
             </div>
 
+            <dialog id="imageDialog">
+                <img id="fullImage" alt="Student Photo">
+
+                <button type="button" id="closeImage"> Close</button>
+            </dialog>
+        <div class="consent">
+
+            <label class="hover-text">
+                <input type="checkbox" name="consent" value="Yes" required>
+
+                I am the parent, legal guardian or adult
+                applicant and consent to the collection
+                and storage of the submitted registration
+                details and photograph for Gurukula
+                registration and administration purposes.
+            </label>
+            <div class="contain">
+                <p class="popup">
+                     ನಾನು ವಿದ್ಯಾರ್ಥಿಯ  ಪೋಷಕ, ಕಾನೂನುಬದ್ಧ ಪಾಲಕರ ಅಥವಾ ವಯಸ್ಕ ಅರ್ಜಿದಾರನಾಗಿದ್ದು, 
+                ಗುರುಕುಲದ ನೋಂದಣಿ ಮತ್ತು ಆಡಳಿತಾತ್ಮಕ ಉದ್ದೇಶಗಳಿಗಾಗಿ ಸಲ್ಲಿಸಿದ ನೋಂದಣಿ 
+                ವಿವರಗಳು ಮತ್ತು ಭಾವಚಿತ್ರವನ್ನು ಸಂಗ್ರಹಿಸಲು ಮತ್ತು ಶೇಖರಿಸಿಡಲು ನನ್ನ ಸಮ್ಮತಿಯನ್ನು ನೀಡುತ್ತೇನೆ. 
+                </p>
+            </div>
+  
+        </div>
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAHBaW5zAYnbPhefm"  data-theme="light"> </div>
             <input type="submit" value="Submit/ ಸಲ್ಲಿಸಿ"> 
+
+            <p id="registrationStatus"></p>
+            <script  src="https://challenges.cloudflare.com/turnstile/v0/api.js"  async defer>
+            </script>
         </form>
      </div>
 </div>
@@ -185,57 +214,197 @@ if (savedLanguage){
 </script>
 
 <script>
-  
-// Get the form
-const form = document.getElementById("registForm");
+   const photo=document.getElementById("photo");
+   const preview=document.getElementById("imagePreview");
+
+   const viewBtn= document.getElementById("viewImage");
+   const dialog= document.getElementById("imageDialog");
+   const fullImage= document.getElementById("fullImage");
 
 
-form.addEventListener("submit", async function(event) {
+   photo.addEventListener("change", function(){
+    const file= this.files[0];
 
-    // Stop normal form submission
-    event.preventDefault();
+    preview.style.display="none";
+    viewBtn.style.display="none";
+    preview.removeAttribute("src");
 
+    fullImage.removeAttribute("src");
 
-    const name = document.getElementById("name").value.trim();
+    if(file){
+        const reader = new FileReader();
 
-    const phone = document.getElementById("phone").value.trim();
+        reader.onload = function (e) {
 
-    const fatherName = document.getElementById("fname").value.trim();
+            preview.src = e.target.result;
+            fullImage.src = e.target.result;
 
-    const motherName = document.getElementById("mname").value.trim();
-  
-    const age = document.getElementById("age").value;
-
-    const address = document.getElementById("address").value.trim();
-
-    const className = document.getElementById("class").value;
-
-    const schoolName = document.getElementById("schoolname").value.trim();
-
-
-   
-
-    const formData = {
-
-        name: name,
-
-        phone: phone,
-
-        fatherName: fatherName,
-
-        motherName: motherName,
-
-        age: age,
-
-        address: address,
-
-        className: className,
-
-        schoolName: schoolName
-
+            preview.style.display = "block";
+            viewBtn.style.display = "inline-block";
     };
+      reader.readAsDataURL(file);
+}
+   });
 
+viewBtn.addEventListener("click",function(){
+    dialog.showModal();
 });
+
+document.getElementById("closeImage").addEventListener("click", function () {
+
+        dialog.close();
+
+    });
+
+
+const form=document.getElementById("registForm");
+
+const statusMessage= document.getElementById("registrationStatus");
+
+form.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const submitBtn=form.querySelector('input[type="submit"]'); 
+    submitBtn.disabled = true;
+
+    statusMessage.style.color="brown";
+
+    statusMessage.textContent="Submitting Registration";
+
+    try{
+        const formData= new FormData(form);
+
+        const photo=formData.get("photo");
+
+        const captchaToken=formData.get("cf-turnstile-response");
+
+        if(!captchaToken){
+            throw new Error("Please Complete CAPTCHA");
+        }
+
+        if(!photo || photo.size==0){
+            throw new Error("Please Select a Photo");
+        }
+
+        if(photo.size>1024 * 1024){
+            throw new Error("Photo must not exceed 1 MB");
+        }
+
+        if (!["image/jpeg", "image/png"].includes(photo.type)) {
+            throw new Error("Only JPG and PNG are allowed");
+        }
+
+        const base64Photo= await convertToBase64(photo);
+
+         const data = {
+            name: formData.get("name"),
+            phone: formData.get("phone"),
+            fname: formData.get("fname"),
+            mname: formData.get("mname"),
+            age: formData.get("age"),
+            address: formData.get("address"),
+            class: formData.get("class"),
+            schoolname: formData.get("schoolname"),
+            consent: formData.get("consent"),
+            photo: base64Photo,
+            captchaToken: captchaToken
+        };
+
+         const response = await fetch(
+            "/.netlify/functions/register",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            }
+        );
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+
+            statusMessage.style.color = "green";
+
+            statusMessage.textContent =
+                "Registration successful! Your ID: " +
+                result.registrationId;
+
+            form.reset();
+
+            document.getElementById("imagePreview")
+                .style.display = "none";
+
+            document.getElementById("viewImage")
+                .style.display = "none";
+
+        } else {
+
+            throw new Error(
+                result.message || "Registration failed"
+            );
+        }
+
+    } catch (error) {
+
+        statusMessage.style.color = "red";
+        statusMessage.textContent = error.message;
+
+    } finally {
+
+        submitBtn.disabled = false;
+
+        if (window.turnstile) {
+            turnstile.reset();
+        }
+
+    }
+    
+});
+
+function convertToBase64(file) {
+
+    return new Promise(function(resolve, reject) {
+
+        const reader = new FileReader();
+
+        reader.onload = function() {
+            resolve(reader.result);
+        };
+
+        reader.onerror = function() {
+            reject(new Error("Unable to read photo"));
+        };
+
+        reader.readAsDataURL(file);
+    });
+}
+
+//prevent duplicate reg
+function checkDuplicate(data, sheet) {
+
+    const rows = sheet.getDataRange().getValues();
+
+    for (let i = 1; i < rows.length; i++) {
+
+        const name = String(rows[i][2]).trim().toLowerCase();
+
+        const phone = String(rows[i][3]).trim();
+
+        const fname = String(rows[i][4]).trim().toLowerCase();
+
+        if (
+            name === data.name.trim().toLowerCase() &&
+            phone === String(data.phone).trim() &&
+            fname === data.fname.trim().toLowerCase()
+        ) {
+            return true;
+        }
+    }
+
+    return false;
+}
 </script>
 </body>
 </html>
